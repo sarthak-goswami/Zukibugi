@@ -26,7 +26,7 @@ const connectMongo = async (uri) => {
  .catch((err) => console.log(err));
 };
 connectMongo(
-  "mongodb+srv://goswamisarthak339:sarthak24@cluster0.8qvdk18.mongodb.net/MiniProjectDB"
+  
 );
 
 
