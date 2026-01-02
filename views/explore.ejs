@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body>
+    <div class="px-10 py-5 w-full min-h-screen bg-zinc-900 text-white">
+      <h1 class="text-xl mb-4 font-semibold">Zukibugi</h1>
+
+      <div class="w-full gap-5 flex item-end">
+        <a class="bg-green-500 px-3 py-2 rounded-md" href="/profile"
+          >Your Profile</a
+        >
+        <div class="w-4/5"></div>
+        <a class="bg-red-500 px-3 py-2 rounded-md" href="/logout">logout</a>
+      </div>
+      <div class="postcontainer mt-5">
+        <% posts.reverse().forEach(post => { %>
+        <div
+          class="post mb-4 bg-zinc-800 border-1 rounded-md border-zinc-400 p-2 w-3/4"
+        >
+          <div class="flex gap-2">
+            <div class="w-5 h-5 rounded-xl overflow-hidden">
+              <img
+                class="w-full h-full object-cover"
+                src="<%= post.user.profilePic %>"
+                alt=""
+              />
+            </div>
+            <h3 class="font-semibold text-blue-400">
+              <%= post.user.username %>
+            </h3>
+          </div>
+          <p><%= post.content %></p>
+          <p class="text-xs mt-1"><%= post.likes.length %> likes</p>
+          <div class="btns flex gap-5 mt-1">
+            <a class="text-blue-300" href="/like/explore/<%= post._id %>"
+              ><%= post.likes.indexOf(currentUser._id)=== -1 ? "like" : "unlike"
+              %>
+            </a>
+          </div>
+        </div>
+        <% }) %>
+      </div>
+    </div>
+  </body>
+</html>

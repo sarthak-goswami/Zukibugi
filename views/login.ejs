@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body>
+    <div class="w-full h-screen bg-zinc-900">
+      <h1 class="text-xl mb-4 p-4 font-semibold text-white">Zukibugi</h1>
+      <div class="mx-95">
+        <h3 class="text-3xl mx-50 text-white p-5">Login</h3>
+        <form
+          class="text-white mx-20 w-100 gap-5 flex flex-col p-5"
+          action="/login"
+          method="post"
+        >
+          <input
+            class="px-2 py-3 border-zinc-300 border-2 rounded-xl bg-transparent"
+            type="email"
+            name="email"
+            placeholder="example@email.com"
+          />
+          <input
+            class="px-2 py-3 border-zinc-300 border-2 rounded-xl bg-transparent"
+            type="password"
+            name="password"
+            placeholder="password"
+          />
+          <input
+            class="px-5 py-3 bg-green-400 rounded-2xl"
+            type="submit"
+            value="Login"
+          />
+          <div class="flex gap-5">
+          <h1 class="p-3 text-white">If you do not have an account</h1>
+          <a class="py-3 px-5 bg-yellow-300 text-black rounded-2xl" href="/">Sign In</a>
+        </div>
+      </form>
+      </div>
+    </div>
+  </body>
+</html>
